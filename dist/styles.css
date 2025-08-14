@@ -1,0 +1,122 @@
+/* styles.css - palette: #96ebe0, #011829, #bc7eea */
+:root {
+  --bg: #011829;
+  --accent: #96ebe0;
+  --accent2: #bc7eea;
+  --text: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, var(--bg) 0%, #021523 100%);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 28px;
+}
+
+.site-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.title {
+  margin: 0;
+  font-size: 28px;
+  color: var(--accent);
+}
+
+.subtitle {
+  margin: 6px 0 0 0;
+  color: var(--accent2);
+  opacity: 0.9;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  background: rgba(255,255,255,0.03);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.45);
+}
+
+.card img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.caption {
+  font-size: 13px;
+  color: rgba(255,255,255,0.9);
+  text-align: center;
+  width: 100%;
+  word-break: break-word;
+}
+
+.site-footer {
+  margin-top: 18px;
+  text-align: center;
+  color: rgba(255,255,255,0.6);
+  font-size: 12px;
+}
+
+/* lightbox */
+#lightbox {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(1,8,41,0.85);
+  z-index: 9999;
+  padding: 20px;
+}
+
+#lightbox.hidden { display: none; }
+
+#lightboxImg {
+  max-width: 92%;
+  max-height: 82%;
+  border-radius: 6px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+}
+
+#closeBtn {
+  position: fixed;
+  right: 28px;
+  top: 18px;
+  background: var(--accent2);
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  font-size: 20px;
+  color: #021018;
+  cursor: pointer;
+}
+#caption {
+  margin-top: 10px;
+  color: var(--accent);
+  font-size: 14px;
+  text-align: center;
+}

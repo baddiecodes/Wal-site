@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Mewtwo</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <h1 class="title">1Page-Suitember by Mewtwo</h1>
+  <p class="subtitle">Digestible Sui Content</p>
+</header>
+
+<main class="gallery">
+<div class="card" onclick="showLightbox('images/P1_Blockchain.png', 'P1_Blockchain.png')"><img src="images/P1_Blockchain.png" alt="P1_Blockchain.png"><div class="caption">P1_Blockchain.png</div></div>
+<div class="card" onclick="showLightbox('images/P2_Walrus.png', 'P2_Walrus.png')"><img src="images/P2_Walrus.png" alt="P2_Walrus.png"><div class="caption">P2_Walrus.png</div></div>
+</main>
+
+<footer class="site-footer">
+  <p class="subtitle">Copyright @pilotmew</p>
+  <small>Built locally</small>
+</footer>
+
+<div id="lightbox" class="hidden" onclick="hideLightbox(event)">
+  <button id="closeBtn" title="close" onclick="hideLightbox(event)">×</button>
+  <img id="lightboxImg" src="" alt="">
+  <div id="caption"></div>
+</div>
+
+<script>
+function showLightbox(src, caption) {
+  const lb = document.getElementById('lightbox');
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('caption').textContent = caption || '';
+  lb.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+function hideLightbox(evt) {
+  if (evt) evt.stopPropagation();
+  const lb = document.getElementById('lightbox');
+  lb.classList.add('hidden');
+  document.body.style.overflow = '';
+  document.getElementById('lightboxImg').src = '';
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') hideLightbox();
+});
+</script>
+</body>
+</html>
